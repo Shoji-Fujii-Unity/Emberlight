@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>エンバーライト — はじまりの炎の伝説</title>
+<!-- Library fetched from the network (CDN). Falls back to WebAudio if unavailable. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+<style>
+  :root { --bg:#070912; --accent:#f5b841; }
+  html,body { margin:0; padding:0; height:100%; background:radial-gradient(circle at 50% 35%, #141a2e 0%, #070912 72%); overflow:hidden;
+    font-family:"Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Segoe UI", system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+    color:#fff; touch-action:none; -webkit-user-select:none; user-select:none; }
+  #stage { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  #wrap { position:relative; }
+  canvas { display:block; background:#05070e; border-radius:8px;
+    box-shadow:0 12px 54px rgba(0,0,0,.78), 0 0 0 1px rgba(255,220,150,.14); cursor:pointer; }
+  /* Touch controls (landscape) */
+  .pad { position:absolute; pointer-events:none; }
+  #dpad { left:18px; bottom:18px; width:152px; height:152px; }
+  #abtns { right:18px; bottom:18px; width:158px; height:152px; }
+  .tbtn { position:absolute; width:52px; height:52px; border-radius:50%;
+    background:rgba(16,22,42,.55); border:2px solid rgba(255,226,164,.45);
+    color:#fff7e2; font-weight:700; font-size:19px; display:flex; align-items:center; justify-content:center;
+    pointer-events:auto; backdrop-filter:blur(4px); box-shadow:0 4px 12px rgba(0,0,0,.45);
+    transition:transform .06s ease, background .06s ease; }
+  .tbtn.wide { width:74px; height:42px; border-radius:12px; font-size:13px; letter-spacing:.05em; }
+  .tbtn:active, .tbtn.active { background:rgba(245,184,65,.42); border-color:#ffd76a; transform:scale(0.94); }
+  #dpad .u { left:50px; top:0; } #dpad .d { left:50px; top:100px; }
+  #dpad .l { left:0; top:50px; } #dpad .r { left:100px; top:50px; }
+  #abtns .a { right:64px; bottom:32px; background:rgba(192,84,42,.58); }
+  #abtns .b { right:6px; bottom:74px; background:rgba(52,88,162,.58); }
+  #abtns .m { right:18px; top:0; }
+  #rotate { position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    background:rgba(6,8,16,.94); z-index:30; text-align:center; padding:24px; backdrop-filter:blur(6px); }
+  #rotate .box { max-width:520px; background:rgba(18,24,48,.92); border:2px solid rgba(255,215,106,.5);
+    border-radius:14px; padding:26px 28px; box-shadow:0 12px 40px rgba(0,0,0,.6); }
+  #rotate h2 { margin:0 0 10px; font-size:22px; color:#ffd76a; }
+  #rotate p { margin:0 0 18px; color:#d8e0ff; line-height:1.6; }
+  #rotate button { background:linear-gradient(180deg, #f5b841, #cf7a1f); color:#1a1004; font-weight:700;
+    border:none; border-radius:10px; padding:11px 22px; font-size:16px; cursor:pointer; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="wrap">
+      <canvas id="game" width="1280" height="720"></canvas>
+
+      <div class="pad" id="dpad">
+        <div class="tbtn u" data-k="up" aria-label="Up">▲</div>
+        <div class="tbtn d" data-k="down" aria-label="Down">▼</div>
+        <div class="tbtn l" data-k="left" aria-label="Left">◀</div>
+        <div class="tbtn r" data-k="right" aria-label="Right">▶</div>
+      </div>
+      <div class="pad" id="abtns">
+        <div class="tbtn m wide" data-k="menu" aria-label="Menu">MENU</div>
+        <div class="tbtn a" data-k="a" aria-label="Confirm">A</div>
+        <div class="tbtn b" data-k="b" aria-label="Cancel">B</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rotate">
+    <div class="box">
+      <h2 id="rot-title">画面を横向きにしてください</h2>
+      <p id="rot-body">このゲームは横長画面で遊べるように設計されています。端末を横向きに回転してください。</p>
+      <button id="rot-dismiss">そのまま遊ぶ</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
